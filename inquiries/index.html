@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+	<meta charset="utf-8">
+	<title>inquiries — aaron weits</title>
+	<meta name="author" content="aaron weits">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<link rel="icon" href="data:,">
+	<link rel="stylesheet" href="../site.css">
+	<style>
+		/* rhythm matches site.css: .lead gap 0.4em, paragraph gap 1.5em, then br + hr before the footer */
+		.madlib { line-height:2.7; margin:0 0 2em; }
+		.madlib input, .madlib select {
+			font:inherit; color:#1c1c1a; background:transparent;
+			border:0; border-bottom:1px solid #c9c6bf; border-radius:0;
+			padding:0.35em 0.3em 0.1em; margin:0 0.3em; line-height:1.3; vertical-align:baseline;
+			max-width:100%; box-sizing:border-box;
+		}
+		.madlib input { min-width:6ch; }
+		.madlib .nw { white-space:nowrap; }
+		.madlib .nw input, .madlib .nw select { margin-right:0.05em; }
+		.madlib input::placeholder { color:#a9a59d; opacity:1; }
+		.madlib select {
+			-webkit-appearance:none; appearance:none; cursor:pointer; padding-right:1.1em;
+			background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M0 0l5 6 5-6z' fill='%23a9a59d'/%3E%3C/svg%3E");
+			background-repeat:no-repeat; background-position:right 0.25em center; background-size:0.45em;
+		}
+		.madlib select:invalid, .madlib select:has(option[value=""]:checked) { color:#a9a59d; }
+		.madlib select option { color:#1c1c1a; }
+		.madlib input:focus, .madlib select:focus { outline:none; border-bottom-color:#6e6a63; }
+		.madlib .w-name { width:9ch; } .madlib .w-date { width:16ch; } .madlib .w-email { width:14ch; }
+		@supports (field-sizing:content) { .madlib input[class], .madlib select { field-sizing:content; width:auto; } }
+		.madlib.extra { display:flex; align-items:baseline; margin-bottom:2.5em; }
+		.madlib.extra input { flex:1; width:auto; margin-right:0; }
+		.actions { margin:0 0 1.5em; }
+		.send {
+			font:inherit; color:#6e6a63; background:none; border:0; padding:0.4em 0; margin:0; cursor:pointer;
+			text-decoration:underline; text-underline-offset:0.15em;
+		}
+		.send:hover, .send:focus-visible { color:#1c1c1a; }
+		.note { font-size:0.85em; color:#6e6a63; margin:0.4em 0 0; }
+		.hp { position:absolute; left:-9999px; width:1px; height:1px; overflow:hidden; }
+		@media (max-width:600px) {
+			.madlib { line-height:2.9; }
+			.madlib input, .madlib select { padding-top:0.55em; padding-bottom:0.2em; }
+			.madlib.extra { display:block; }
+			.madlib.extra input { display:block; width:100%; margin:0; }
+			.send { padding:0.7em 0; }
+		}
+	</style>
+</head>
+<body>
+
+<p class="lead">inquiries</p>
+
+<form action="https://formsubmit.co/aaron.weits@gmail.com" method="POST">
+	<input type="hidden" name="_subject" value="new inquiry from aaronweits.com">
+	<input type="hidden" name="_template" value="table">
+	<input type="hidden" name="_captcha" value="true">
+	<input type="hidden" name="_next" value="https://aaronweits.com/inquiries/thanks/">
+	<div class="hp" aria-hidden="true"><label>leave this empty <input type="text" name="_honey" tabindex="-1" autocomplete="off"></label></div>
+
+	<p class="madlib">
+		my name is <input class="w-name" type="text" name="name" placeholder="name" aria-label="your name" autocomplete="name" required>
+		and i'd like to talk about
+		<select name="service" aria-label="service" required>
+			<option value="" disabled selected>a service</option>
+			<option>music direction</option>
+			<option>session guitar</option>
+			<option>an arrangement</option>
+			<option>production</option>
+			<option>an ambient score</option>
+			<option>something else</option>
+		</select>
+		for
+		<select name="project" aria-label="project">
+			<option value="" disabled selected>a project</option>
+			<option>a live show or tour</option>
+			<option>a record</option>
+			<option>a gathering</option>
+			<option>a film or brand piece</option>
+			<option>something else</option>
+		</select>
+		around <span class="nw"><input class="w-date" type="text" name="timeframe" placeholder="date or timeframe" aria-label="date or timeframe">.</span>
+		the budget is
+		<span class="nw"><select name="budget" aria-label="budget">
+			<option value="" disabled selected>a range</option>
+			<option>under $500</option>
+			<option>$500–1,500</option>
+			<option>$1,500–5,000</option>
+			<option>$5,000+</option>
+			<option>not sure yet</option>
+		</select>.</span>
+		reach me at <span class="nw"><input class="w-email" type="email" name="email" placeholder="email" aria-label="your email" autocomplete="email" required>.</span>
+	</p>
+
+	<p class="madlib extra">
+		anything else: <input class="w-details" type="text" name="details" placeholder="optional" aria-label="anything else (optional)">
+	</p>
+
+	<div class="actions">
+		<button class="send" type="submit">send it →</button>
+		<p class="note">or write directly: <a href="mailto:aaron.weits@gmail.com">aaron.weits@gmail.com</a></p>
+	</div>
+</form>
+
+	<br/>
+	<hr/>
+	<p class="footer-email"><a href="./">work with me</a><a href="../">~</a></p>
+<script data-goatcounter="https://aaronweits.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>
